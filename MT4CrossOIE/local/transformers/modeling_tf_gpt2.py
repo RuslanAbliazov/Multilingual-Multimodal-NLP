@@ -38,11 +38,11 @@ from .tokenization_utils import BatchEncoding
 logger = logging.getLogger(__name__)
 
 TF_GPT2_PRETRAINED_MODEL_ARCHIVE_MAP = {
-    "gpt2": "https://cdn.huggingface.co/gpt2-tf_model.h5",
-    "gpt2-medium": "https://cdn.huggingface.co/gpt2-medium-tf_model.h5",
-    "gpt2-large": "https://cdn.huggingface.co/gpt2-large-tf_model.h5",
-    "gpt2-xl": "https://cdn.huggingface.co/gpt2-xl-tf_model.h5",
-    "distilgpt2": "https://cdn.huggingface.co/distilgpt2-tf_model.h5",
+    "gpt2": "https://huggingface.co/gpt2/resolve/main/tf_model.h5",
+    "gpt2-medium": "https://huggingface.co/gpt2-medium/resolve/main/tf_model.h5",
+    "gpt2-large": "https://huggingface.co/gpt2-large/resolve/main/tf_model.h5",
+    "gpt2-xl": "https://huggingface.co/gpt2-xl/resolve/main/tf_model.h5",
+    "distilgpt2": "https://huggingface.co/distilgpt2/resolve/main/tf_model.h5",
 }
 
 

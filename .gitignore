@@ -1,5 +1,7 @@
-data/
-align/
+/data/
+/align/
+# were 'data/' and 'align/': those matched every nested directory of that name,
+# which is why local/transformers/data was never published
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

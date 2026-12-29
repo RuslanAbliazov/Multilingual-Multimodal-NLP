@@ -31,11 +31,11 @@ from .modeling_tf_utils import TFPreTrainedModel, TFSharedEmbeddings, shape_list
 logger = logging.getLogger(__name__)
 
 TF_T5_PRETRAINED_MODEL_ARCHIVE_MAP = {
-    "t5-small": "https://cdn.huggingface.co/t5-small-tf_model.h5",
-    "t5-base": "https://cdn.huggingface.co/t5-base-tf_model.h5",
-    "t5-large": "https://cdn.huggingface.co/t5-large-tf_model.h5",
-    "t5-3b": "https://cdn.huggingface.co/t5-3b-tf_model.h5",
-    "t5-11b": "https://cdn.huggingface.co/t5-11b-tf_model.h5",
+    "t5-small": "https://huggingface.co/t5-small/resolve/main/tf_model.h5",
+    "t5-base": "https://huggingface.co/t5-base/resolve/main/tf_model.h5",
+    "t5-large": "https://huggingface.co/t5-large/resolve/main/tf_model.h5",
+    "t5-3b": "https://huggingface.co/t5-3b/resolve/main/tf_model.h5",
+    "t5-11b": "https://huggingface.co/t5-11b/resolve/main/tf_model.h5",
 }
 
 ####################################################

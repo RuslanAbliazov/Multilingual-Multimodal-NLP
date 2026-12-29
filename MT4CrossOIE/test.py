@@ -3,6 +3,7 @@ import os
 import time
 import torch
 from utils import utils
+from utils.device import pick_device
 from dataset import load_data
 from extract import extract
 from evaluate.evaluate import Benchmark
@@ -158,7 +159,7 @@ if __name__ == '__main__':
 
     main_args.pred_n_labels = 3
     main_args.arg_n_labels = 9
-    device = torch.device(main_args.device if torch.cuda.is_available() else 'cpu')
+    device = pick_device(main_args.device)
     main_args.device = device
     main(main_args)
 

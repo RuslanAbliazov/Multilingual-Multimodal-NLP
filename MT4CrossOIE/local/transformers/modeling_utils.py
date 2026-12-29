@@ -656,7 +656,15 @@ class PreTrainedModel(nn.Module, ModuleUtilsMixin):
 
         if state_dict is None and not from_tf:
             try:
-                state_dict = torch.load(resolved_archive_file, map_location="cpu")
+                try:
+                    state_dict = torch.load(resolved_archive_file, map_location="cpu", weights_only=True)
+                except TypeError:  # torch < 1.13 has no weights_only
+                    state_dict = torch.load(resolved_archive_file, map_location="cpu")
+                except Exception as exc:
+                    if "zipfile format" not in str(exc) and "weights_only" not in str(exc):
+                        raise
+                    # pre-1.6 checkpoints (most 2018-2019 hub files) need the old path
+                    state_dict = torch.load(resolved_archive_file, map_location="cpu", weights_only=False)
             except Exception:
                 raise OSError(
                     "Unable to load weights from pytorch checkpoint file. "

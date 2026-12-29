@@ -31,12 +31,12 @@ from .modeling_utils import create_position_ids_from_input_ids
 logger = logging.getLogger(__name__)
 
 ROBERTA_PRETRAINED_MODEL_ARCHIVE_MAP = {
-    "roberta-base": "https://cdn.huggingface.co/roberta-base-pytorch_model.bin",
-    "roberta-large": "https://cdn.huggingface.co/roberta-large-pytorch_model.bin",
-    "roberta-large-mnli": "https://cdn.huggingface.co/roberta-large-mnli-pytorch_model.bin",
-    "distilroberta-base": "https://cdn.huggingface.co/distilroberta-base-pytorch_model.bin",
-    "roberta-base-openai-detector": "https://cdn.huggingface.co/roberta-base-openai-detector-pytorch_model.bin",
-    "roberta-large-openai-detector": "https://cdn.huggingface.co/roberta-large-openai-detector-pytorch_model.bin",
+    "roberta-base": "https://huggingface.co/roberta-base/resolve/main/pytorch_model.bin",
+    "roberta-large": "https://huggingface.co/roberta-large/resolve/main/pytorch_model.bin",
+    "roberta-large-mnli": "https://huggingface.co/roberta-large-mnli/resolve/main/pytorch_model.bin",
+    "distilroberta-base": "https://huggingface.co/distilroberta-base/resolve/main/pytorch_model.bin",
+    "roberta-base-openai-detector": "https://huggingface.co/roberta-base-openai-detector/resolve/main/pytorch_model.bin",
+    "roberta-large-openai-detector": "https://huggingface.co/roberta-large-openai-detector/resolve/main/pytorch_model.bin",
 }
 
 

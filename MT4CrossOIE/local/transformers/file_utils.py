@@ -86,7 +86,8 @@ DUMMY_INPUTS = [[7, 6, 0, 0, 1], [1, 2, 3, 0, 0], [0, 0, 0, 4, 5]]
 DUMMY_MASK = [[1, 1, 1, 1, 1], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1]]
 
 S3_BUCKET_PREFIX = "https://s3.amazonaws.com/models.huggingface.co/bert"
-CLOUDFRONT_DISTRIB_PREFIX = "https://cdn.huggingface.co"
+CLOUDFRONT_DISTRIB_PREFIX = "https://cdn.huggingface.co"  # retired
+HUGGINGFACE_CO_RESOLVE_PREFIX = "https://huggingface.co"
 
 
 def is_torch_available():
@@ -152,12 +153,10 @@ def hf_bucket_url(model_id: str, filename: str, use_cdn=True) -> str:
     are not shared between the two because the cached file's name contains
     a hash of the url.
     """
-    endpoint = CLOUDFRONT_DISTRIB_PREFIX if use_cdn else S3_BUCKET_PREFIX
-    legacy_format = "/" not in model_id
-    if legacy_format:
-        return f"{endpoint}/{model_id}-{filename}"
-    else:
-        return f"{endpoint}/{model_id}/{filename}"
+    # cdn.huggingface.co and the models.huggingface.co S3 bucket were both retired;
+    # every file now lives under huggingface.co/<model_id>/resolve/main/<filename>.
+    del use_cdn  # kept in the signature for callers
+    return f"{HUGGINGFACE_CO_RESOLVE_PREFIX}/{model_id}/resolve/main/{filename}"
 
 
 def url_to_filename(url, etag=None):

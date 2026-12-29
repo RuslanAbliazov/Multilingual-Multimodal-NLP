@@ -31,7 +31,7 @@ from .tokenization_utils import BatchEncoding
 logger = logging.getLogger(__name__)
 
 TF_TRANSFO_XL_PRETRAINED_MODEL_ARCHIVE_MAP = {
-    "transfo-xl-wt103": "https://cdn.huggingface.co/transfo-xl-wt103-tf_model.h5",
+    "transfo-xl-wt103": "https://huggingface.co/transfo-xl-wt103/resolve/main/tf_model.h5",
 }
 
 

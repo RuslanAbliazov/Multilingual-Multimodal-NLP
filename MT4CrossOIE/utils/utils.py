@@ -1,5 +1,7 @@
 import argparse
 import torch
+
+from utils.device import pick_device
 import os
 import random
 import numpy as np
@@ -8,7 +10,11 @@ import pandas as pd
 import json
 import copy
 from model import Multi2OIE, BERTBiLSTM
-from transformers import get_linear_schedule_with_warmup, AdamW
+from transformers import get_linear_schedule_with_warmup
+try:  # transformers >= 5 dropped its own AdamW
+    from transformers import AdamW
+except ImportError:
+    from torch.optim import AdamW
 
 
 def set_seed(seed):
@@ -29,7 +35,7 @@ def str2bool(v):
 
 
 def clean_config(config):
-    device = torch.device(config.device if torch.cuda.is_available() else 'cpu')
+    device = pick_device(config.device)
     config.device = device
     config.pred_n_labels = 3
     config.arg_n_labels = 9
@@ -126,7 +132,7 @@ class SummaryManager:
                 print("{}: {}".format(key, value))
             print()
         copied = copy.deepcopy(self.config)
-        copied.device = 'cuda' if torch.cuda.is_available() else 'cpu'
+        copied.device = str(pick_device(None))
         with open(os.path.join(copied.save_path, 'config.json'), 'w') as fp:
             json.dump(copied.__dict__, fp, indent=4)
 

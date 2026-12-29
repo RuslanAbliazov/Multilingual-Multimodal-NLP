@@ -32,11 +32,11 @@ from .modeling_utils import Conv1D, PreTrainedModel, SequenceSummary, prune_conv
 logger = logging.getLogger(__name__)
 
 GPT2_PRETRAINED_MODEL_ARCHIVE_MAP = {
-    "gpt2": "https://cdn.huggingface.co/gpt2-pytorch_model.bin",
-    "gpt2-medium": "https://cdn.huggingface.co/gpt2-medium-pytorch_model.bin",
-    "gpt2-large": "https://cdn.huggingface.co/gpt2-large-pytorch_model.bin",
-    "gpt2-xl": "https://cdn.huggingface.co/gpt2-xl-pytorch_model.bin",
-    "distilgpt2": "https://cdn.huggingface.co/distilgpt2-pytorch_model.bin",
+    "gpt2": "https://huggingface.co/gpt2/resolve/main/pytorch_model.bin",
+    "gpt2-medium": "https://huggingface.co/gpt2-medium/resolve/main/pytorch_model.bin",
+    "gpt2-large": "https://huggingface.co/gpt2-large/resolve/main/pytorch_model.bin",
+    "gpt2-xl": "https://huggingface.co/gpt2-xl/resolve/main/pytorch_model.bin",
+    "distilgpt2": "https://huggingface.co/distilgpt2/resolve/main/pytorch_model.bin",
 }
 
 

@@ -15,7 +15,7 @@
 """PyTorch MarianMTModel model, ported from the Marian C++ repo."""
 
 
-from transformers.modeling_bart import BartForConditionalGeneration
+from .modeling_bart import BartForConditionalGeneration  # was an absolute import into the installed transformers
 
 
 class MarianMTModel(BartForConditionalGeneration):
